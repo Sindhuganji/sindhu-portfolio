@@ -44,7 +44,8 @@ const skillGroups = [
       "Pandas",
       "NumPy",
       "Scikit-learn",
-      "Matplotlib",
+      "TensorFlow",
+      "XGBoost",
     ],
   },
   {
@@ -75,22 +76,36 @@ const experiences = [
 const projects = [
   {
     number: "01",
-    title: "Anti-Money Laundering Detection System",
-    category: "Machine Learning · Financial Analytics",
+    title: "AML Intelligence",
+    subtitle: "Anti-Money Laundering Detection System",
+    category: "FEATURED PROJECT · MACHINE LEARNING",
     description:
-      "Developed a machine learning-based system to identify suspicious financial transactions. Worked with IBM AML and Elliptic Bitcoin datasets, focusing on feature engineering, imbalanced classification and model evaluation.",
+      "An end-to-end machine learning platform designed to identify suspicious financial transactions. Developed using IBM AML and Elliptic Bitcoin datasets, incorporating feature engineering, class imbalance analysis, model evaluation and an interactive Streamlit dashboard.",
     technologies: [
       "Python",
+      "Scikit-learn",
       "XGBoost",
-      "Random Forest",
+      "TensorFlow",
+      "Pandas",
       "Streamlit",
     ],
     accent: "lilac",
+    featured: true,
+    github:
+      "https://github.com/Sindhuganji/Anti-Money-Laundering",
+    demo:
+      "https://anti-money-laundering-uzftwee26zbenkk2q4hf9t.streamlit.app/",
+    highlights: [
+      "31.89M+ transactions analyzed",
+      "Random Forest, Isolation Forest & Autoencoder",
+      "Interactive risk analysis dashboard",
+    ],
   },
   {
     number: "02",
     title: "CMOS Circuit Defect Analysis",
-    category: "Research · Machine Learning",
+    subtitle: "ML-driven Research Project",
+    category: "RESEARCH · MACHINE LEARNING",
     description:
       "Explored machine learning techniques for identifying patterns in CMOS circuit defect data through preprocessing, Bayesian learning, dimensionality reduction and clustering.",
     technologies: [
@@ -98,13 +113,16 @@ const projects = [
       "PyMC",
       "Scikit-learn",
       "UMAP",
+      "LDA",
+      "t-SNE",
     ],
     accent: "peach",
   },
   {
     number: "03",
     title: "AI-Powered Intelligent Excuse Generator",
-    category: "Artificial Intelligence · Application Development",
+    subtitle: "Artificial Intelligence Application",
+    category: "ARTIFICIAL INTELLIGENCE",
     description:
       "Developed an AI-powered application that generates contextual and creative excuses based on user-provided situations.",
     technologies: [
@@ -117,7 +135,8 @@ const projects = [
   {
     number: "04",
     title: "AI Crop Prediction System",
-    category: "Machine Learning · Agriculture",
+    subtitle: "Agricultural Machine Learning",
+    category: "MACHINE LEARNING · AGRICULTURE",
     description:
       "Worked on a machine learning-based crop prediction application designed to support agricultural decision-making using input data and predictive techniques.",
     technologies: [
@@ -130,7 +149,8 @@ const projects = [
   {
     number: "05",
     title: "Daily Standup Tool",
-    category: "Web Development · Productivity",
+    subtitle: "Team Productivity Application",
+    category: "WEB DEVELOPMENT",
     description:
       "Developed a tool to support daily team standups and organize updates, helping teams communicate progress and track their work.",
     technologies: [
@@ -199,18 +219,9 @@ function AnimatedSection({ children, className = "", id }) {
     <motion.section
       className={`section ${className}`}
       id={id}
-      initial={{
-        opacity: 0,
-        y: 45,
-      }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-      }}
-      viewport={{
-        once: true,
-        amount: 0.12,
-      }}
+      initial={{ opacity: 0, y: 45 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{
         duration: 0.7,
         ease: "easeOut",
@@ -218,6 +229,100 @@ function AnimatedSection({ children, className = "", id }) {
     >
       {children}
     </motion.section>
+  );
+}
+
+function ProjectCard({ project, index }) {
+  return (
+    <motion.article
+      className={`project-card project-${project.accent} ${
+        project.featured ? "featured-project" : ""
+      }`}
+      key={project.number}
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{
+        duration: 0.6,
+        delay: (index % 2) * 0.15,
+      }}
+      whileHover={{ y: -8 }}
+    >
+      <div className="project-top">
+        <span className="project-number">
+          {project.number}
+        </span>
+
+        {project.featured && (
+          <span className="featured-badge">
+            ✦ FEATURED
+          </span>
+        )}
+
+        <span className="project-mark">↗</span>
+      </div>
+
+      <div className="project-content">
+        <span className="project-category">
+          {project.category}
+        </span>
+
+        <h3>{project.title}</h3>
+
+        {project.subtitle && (
+          <h4 className="project-subtitle">
+            {project.subtitle}
+          </h4>
+        )}
+
+        <p>{project.description}</p>
+
+        {project.highlights && (
+          <div className="project-highlights">
+            {project.highlights.map((item) => (
+              <div key={item}>
+                <span>✦</span>
+                {item}
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className="project-technologies">
+          {project.technologies.map((technology) => (
+            <span key={technology}>
+              {technology}
+            </span>
+          ))}
+        </div>
+
+        {(project.github || project.demo) && (
+          <div className="project-actions">
+            {project.demo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noreferrer"
+                className="button button-dark"
+              >
+                Live Demo <span>↗</span>
+              </a>
+            )}
+
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                className="button button-outline"
+              >
+                GitHub <span>↗</span>
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </motion.article>
   );
 }
 
@@ -233,7 +338,6 @@ function App() {
 
       <header className="site-header">
         <div className="header-inner">
-
           <a
             href="#home"
             className="brand"
@@ -274,23 +378,20 @@ function App() {
               Let's Connect <span>↗</span>
             </a>
           </nav>
-
         </div>
       </header>
 
       <main>
 
-        {/* HERO SECTION */}
+        {/* HERO */}
 
         <section className="hero section-wrap" id="home">
-
           <motion.div
             className="hero-content"
             variants={heroContainer}
             initial="hidden"
             animate="visible"
           >
-
             <motion.span
               className="hero-label"
               variants={heroItem}
@@ -309,10 +410,11 @@ function App() {
               className="hero-description"
               variants={heroItem}
             >
-              I am a Computer Science Engineering student passionate
-              about Artificial Intelligence, Machine Learning and
-              Software Development. I enjoy transforming ideas into
-              practical solutions through technology, experimentation
+              I am a Computer Science Engineering student
+              passionate about Artificial Intelligence,
+              Machine Learning and Software Development.
+              I enjoy transforming ideas into practical
+              solutions through technology, experimentation
               and continuous learning.
             </motion.p>
 
@@ -360,7 +462,6 @@ function App() {
                 Email ↗
               </a>
             </motion.div>
-
           </motion.div>
 
           {/* PROFILE IMAGE */}
@@ -371,7 +472,6 @@ function App() {
             initial="hidden"
             animate="visible"
           >
-
             <div className="photo-frame animated-photo">
               <img
                 src={personal.profileImage}
@@ -387,18 +487,14 @@ function App() {
 
             <motion.div
               className="decorative-circle"
-              animate={{
-                rotate: 360,
-              }}
+              animate={{ rotate: 360 }}
               transition={{
                 duration: 30,
                 repeat: Infinity,
                 ease: "linear",
               }}
             />
-
           </motion.div>
-
         </section>
 
         {/* INTRO STRIP */}
@@ -424,9 +520,7 @@ function App() {
           />
 
           <div className="about-grid">
-
             <div className="about-main">
-
               <h3>
                 Learning, building and
                 <br />
@@ -434,28 +528,28 @@ function App() {
               </h3>
 
               <p>
-                I'm {personal.name}, a Computer Science Engineering
-                student interested in software development, data
-                science and artificial intelligence.
+                I'm {personal.name}, a Computer Science
+                Engineering student interested in software
+                development, data science and artificial
+                intelligence.
               </p>
 
               <p>
-                My academic journey has given me opportunities to
-                explore programming, machine learning and real-world
-                problem solving. I enjoy understanding how things
-                work and applying what I learn through practical
-                projects.
+                My academic journey has given me opportunities
+                to explore programming, machine learning and
+                real-world problem solving. I enjoy understanding
+                how things work and applying what I learn through
+                practical projects.
               </p>
 
               <p>
-                I believe in continuous learning, consistency and
-                building solutions that are useful and meaningful.
+                I believe in continuous learning, consistency
+                and building solutions that are useful and
+                meaningful.
               </p>
-
             </div>
 
             <div className="about-details">
-
               <div className="detail-item">
                 <span className="detail-label">NAME</span>
                 <strong>{personal.name}</strong>
@@ -479,9 +573,7 @@ function App() {
                 <span className="detail-label">LOCATION</span>
                 <strong>India</strong>
               </div>
-
             </div>
-
           </div>
         </AnimatedSection>
 
@@ -492,7 +584,6 @@ function App() {
           id="education"
         >
           <div className="section-wrap">
-
             <SectionHeading
               eyebrow="02 — EDUCATION"
               title="Academic background."
@@ -500,7 +591,6 @@ function App() {
             />
 
             <div className="education-list">
-
               <motion.article
                 className="education-card"
                 whileHover={{ x: 8 }}
@@ -550,9 +640,7 @@ function App() {
 
                 <span className="education-arrow">↗</span>
               </motion.article>
-
             </div>
-
           </div>
         </AnimatedSection>
 
@@ -569,19 +657,12 @@ function App() {
           />
 
           <div className="skills-grid">
-
             {skillGroups.map((group, index) => (
               <motion.article
                 className="skill-card"
                 key={group.number}
-                initial={{
-                  opacity: 0,
-                  y: 30,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{
                   once: true,
                   amount: 0.2,
@@ -590,11 +671,8 @@ function App() {
                   duration: 0.5,
                   delay: index * 0.12,
                 }}
-                whileHover={{
-                  y: -7,
-                }}
+                whileHover={{ y: -7 }}
               >
-
                 <span className="skill-number">
                   {group.number}
                 </span>
@@ -603,15 +681,11 @@ function App() {
 
                 <div className="skill-tags">
                   {group.skills.map((skill) => (
-                    <span key={skill}>
-                      {skill}
-                    </span>
+                    <span key={skill}>{skill}</span>
                   ))}
                 </div>
-
               </motion.article>
             ))}
-
           </div>
         </AnimatedSection>
 
@@ -622,7 +696,6 @@ function App() {
           id="experience"
         >
           <div className="section-wrap">
-
             <SectionHeading
               eyebrow="04 — EXPERIENCE"
               title="Where I've applied my learning."
@@ -630,33 +703,20 @@ function App() {
             />
 
             <div className="experience-list">
-
               {experiences.map((experience, index) => (
                 <motion.article
                   className="experience-card"
                   key={index}
-                  initial={{
-                    opacity: 0,
-                    x: -30,
-                  }}
-                  whileInView={{
-                    opacity: 1,
-                    x: 0,
-                  }}
-                  viewport={{
-                    once: true,
-                  }}
-                  transition={{
-                    duration: 0.7,
-                  }}
+                  initial={{ opacity: 0, x: -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7 }}
                 >
-
                   <div className="experience-period">
                     {experience.period}
                   </div>
 
                   <div className="experience-content">
-
                     <span className="experience-organization">
                       {experience.organization}
                     </span>
@@ -667,19 +727,13 @@ function App() {
 
                     <div className="skill-tags">
                       {experience.tags.map((tag) => (
-                        <span key={tag}>
-                          {tag}
-                        </span>
+                        <span key={tag}>{tag}</span>
                       ))}
                     </div>
-
                   </div>
-
                 </motion.article>
               ))}
-
             </div>
-
           </div>
         </AnimatedSection>
 
@@ -696,67 +750,13 @@ function App() {
           />
 
           <div className="projects-grid">
-
             {projects.map((project, index) => (
-              <motion.article
-                className={`project-card project-${project.accent}`}
+              <ProjectCard
                 key={project.number}
-                initial={{
-                  opacity: 0,
-                  y: 40,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                viewport={{
-                  once: true,
-                  amount: 0.12,
-                }}
-                transition={{
-                  duration: 0.6,
-                  delay: (index % 2) * 0.15,
-                }}
-                whileHover={{
-                  y: -8,
-                }}
-              >
-
-                <div className="project-top">
-
-                  <span className="project-number">
-                    {project.number}
-                  </span>
-
-                  <span className="project-mark">
-                    ↗
-                  </span>
-
-                </div>
-
-                <div className="project-content">
-
-                  <span className="project-category">
-                    {project.category}
-                  </span>
-
-                  <h3>{project.title}</h3>
-
-                  <p>{project.description}</p>
-
-                  <div className="project-technologies">
-                    {project.technologies.map((technology) => (
-                      <span key={technology}>
-                        {technology}
-                      </span>
-                    ))}
-                  </div>
-
-                </div>
-
-              </motion.article>
+                project={project}
+                index={index}
+              />
             ))}
-
           </div>
         </AnimatedSection>
 
@@ -765,24 +765,13 @@ function App() {
         <motion.section
           className="contact-section"
           id="contact"
-          initial={{
-            opacity: 0,
-          }}
-          whileInView={{
-            opacity: 1,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.8,
-          }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
         >
-
           <div className="section-wrap contact-inner">
-
             <div>
-
               <span className="eyebrow">
                 06 — CONTACT
               </span>
@@ -797,11 +786,9 @@ function App() {
                 I'm open to connecting, learning and exploring
                 opportunities in technology.
               </p>
-
             </div>
 
             <div className="contact-details">
-
               <span className="detail-label">
                 GET IN TOUCH
               </span>
@@ -814,7 +801,6 @@ function App() {
               </a>
 
               <div className="contact-socials">
-
                 <a
                   href={personal.github}
                   target="_blank"
@@ -830,23 +816,16 @@ function App() {
                 >
                   LinkedIn ↗
                 </a>
-
               </div>
-
             </div>
-
           </div>
-
         </motion.section>
-
       </main>
 
       {/* FOOTER */}
 
       <footer className="site-footer">
-
         <div className="section-wrap footer-inner">
-
           <a
             href="#home"
             className="footer-brand"
@@ -855,7 +834,8 @@ function App() {
           </a>
 
           <span>
-            © 2026 {personal.name.toUpperCase()}. ALL RIGHTS RESERVED.
+            © 2026 {personal.name.toUpperCase()}.
+            ALL RIGHTS RESERVED.
           </span>
 
           <a
@@ -864,11 +844,8 @@ function App() {
           >
             BACK TO TOP ↑
           </a>
-
         </div>
-
       </footer>
-
     </div>
   );
 }

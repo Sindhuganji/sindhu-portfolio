@@ -1210,7 +1210,75 @@ img {
     font-size: 16px;
   }
 }
+/* Featured AML project */
 
+.featured-project {
+  grid-column: 1 / -1;
+}
+
+.featured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: rgba(174, 148, 210, 0.18);
+  color: #80649f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.project-subtitle {
+  margin-top: -8px;
+  margin-bottom: 16px;
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.project-highlights {
+  display: grid;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.project-highlights div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.project-highlights span {
+  color: #9677b5;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.project-actions .button {
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .featured-project {
+    grid-column: auto;
+  }
+
+  .project-actions {
+    flex-direction: column;
+  }
+
+  .project-actions .button {
+    width: 100%;
+    justify-content: center;
+  }
+}
 /* =====================================
    17. ACCESSIBILITY
 ===================================== */
