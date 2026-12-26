@@ -2,6 +2,8 @@ import './App.css';
 
 import { useState } from 'react';
 
+import { motion } from 'framer-motion';
+
 const personal = {
   name: "Sindhu Ganji",
   fullName: "Ganji Pushpa Sri Sindhu",
@@ -11,6 +13,7 @@ const personal = {
   linkedin:
     "https://www.linkedin.com/in/pushpa-sri-sindhu-ganji-7a5225316/",
   profileImage: "/profile.jpeg",
+  resume: "/resume.pdf",
 };
 
 const navigation = [
@@ -25,13 +28,13 @@ const navigation = [
 const skillGroups = [
   {
     number: "01",
-    title: "Programming",
+    title: "Programming Languages",
     skills: ["C", "C++", "Python", "Java"],
   },
   {
     number: "02",
-    title: "Web & Database",
-    skills: ["HTML", "CSS", "JavaScript", "React", "MySQL"],
+    title: "Web Development",
+    skills: ["HTML", "CSS", "JavaScript", "React"],
   },
   {
     number: "03",
@@ -47,7 +50,14 @@ const skillGroups = [
   {
     number: "04",
     title: "Tools & Platforms",
-    skills: ["Git", "GitHub", "VS Code", "Jupyter Notebook", "Streamlit"],
+    skills: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Jupyter Notebook",
+      "Streamlit",
+      "MySQL",
+    ],
   },
 ];
 
@@ -69,7 +79,12 @@ const projects = [
     category: "Machine Learning · Financial Analytics",
     description:
       "Developed a machine learning-based system to identify suspicious financial transactions. Worked with IBM AML and Elliptic Bitcoin datasets, focusing on feature engineering, imbalanced classification and model evaluation.",
-    technologies: ["Python", "XGBoost", "Random Forest", "Streamlit"],
+    technologies: [
+      "Python",
+      "XGBoost",
+      "Random Forest",
+      "Streamlit",
+    ],
     accent: "lilac",
   },
   {
@@ -78,7 +93,12 @@ const projects = [
     category: "Research · Machine Learning",
     description:
       "Explored machine learning techniques for identifying patterns in CMOS circuit defect data through preprocessing, Bayesian learning, dimensionality reduction and clustering.",
-    technologies: ["Python", "PyMC", "Scikit-learn", "UMAP"],
+    technologies: [
+      "Python",
+      "PyMC",
+      "Scikit-learn",
+      "UMAP",
+    ],
     accent: "peach",
   },
   {
@@ -87,7 +107,11 @@ const projects = [
     category: "Artificial Intelligence · Application Development",
     description:
       "Developed an AI-powered application that generates contextual and creative excuses based on user-provided situations.",
-    technologies: ["Python", "AI", "Application Development"],
+    technologies: [
+      "Python",
+      "AI",
+      "Application Development",
+    ],
     accent: "blue",
   },
   {
@@ -96,7 +120,11 @@ const projects = [
     category: "Machine Learning · Agriculture",
     description:
       "Worked on a machine learning-based crop prediction application designed to support agricultural decision-making using input data and predictive techniques.",
-    technologies: ["Python", "Machine Learning", "Data Analysis"],
+    technologies: [
+      "Python",
+      "Machine Learning",
+      "Data Analysis",
+    ],
     accent: "green",
   },
   {
@@ -105,10 +133,56 @@ const projects = [
     category: "Web Development · Productivity",
     description:
       "Developed a tool to support daily team standups and organize updates, helping teams communicate progress and track their work.",
-    technologies: ["JavaScript", "React", "Web Development"],
+    technologies: [
+      "JavaScript",
+      "React",
+      "Web Development",
+    ],
     accent: "lavender",
   },
 ];
+
+const heroContainer = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.16,
+    },
+  },
+};
+
+const heroItem = {
+  hidden: {
+    opacity: 0,
+    y: 25,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
+      ease: "easeOut",
+    },
+  },
+};
+
+const photoAnimation = {
+  hidden: {
+    opacity: 0,
+    scale: 0.88,
+    y: 30,
+  },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: {
+      duration: 1,
+      delay: 0.3,
+      ease: "easeOut",
+    },
+  },
+};
 
 function SectionHeading({ eyebrow, title, description }) {
   return (
@@ -120,6 +194,33 @@ function SectionHeading({ eyebrow, title, description }) {
   );
 }
 
+function AnimatedSection({ children, className = "", id }) {
+  return (
+    <motion.section
+      className={`section ${className}`}
+      id={id}
+      initial={{
+        opacity: 0,
+        y: 45,
+      }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+      }}
+      viewport={{
+        once: true,
+        amount: 0.12,
+      }}
+      transition={{
+        duration: 0.7,
+        ease: "easeOut",
+      }}
+    >
+      {children}
+    </motion.section>
+  );
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -127,12 +228,19 @@ function App() {
 
   return (
     <div className="portfolio">
+
       {/* NAVIGATION */}
+
       <header className="site-header">
         <div className="header-inner">
-          <a href="#home" className="brand" onClick={closeMenu}>
-  Sindhu Ganji<span>.</span>
-</a>
+
+          <a
+            href="#home"
+            className="brand"
+            onClick={closeMenu}
+          >
+            Sindhu Ganji<span>.</span>
+          </a>
 
           <button
             className="menu-toggle"
@@ -143,7 +251,11 @@ function App() {
             {menuOpen ? "✕" : "☰"}
           </button>
 
-          <nav className={`navigation ${menuOpen ? "navigation-open" : ""}`}>
+          <nav
+            className={`navigation ${
+              menuOpen ? "navigation-open" : ""
+            }`}
+          >
             {navigation.map((item) => (
               <a
                 key={item.label}
@@ -162,40 +274,72 @@ function App() {
               Let's Connect <span>↗</span>
             </a>
           </nav>
+
         </div>
       </header>
 
       <main>
-        {/* HERO */}
+
+        {/* HERO SECTION */}
+
         <section className="hero section-wrap" id="home">
-          <div className="hero-content">
-            <span className="hero-label">
+
+          <motion.div
+            className="hero-content"
+            variants={heroContainer}
+            initial="hidden"
+            animate="visible"
+          >
+
+            <motion.span
+              className="hero-label"
+              variants={heroItem}
+            >
               <span className="availability-dot"></span>
               COMPUTER SCIENCE ENGINEERING STUDENT
-            </span>
+            </motion.span>
 
-            <h1>
+            <motion.h1 variants={heroItem}>
               Hello, I'm
               <br />
               <span>{personal.name}.</span>
-            </h1>
+            </motion.h1>
 
-            <p className="hero-description">
-              I enjoy exploring technology, building meaningful applications
-              and solving problems through programming and machine learning.
-            </p>
+            <motion.p
+              className="hero-description"
+              variants={heroItem}
+            >
+              I am a Computer Science Engineering student passionate
+              about Artificial Intelligence, Machine Learning and
+              Software Development. I enjoy transforming ideas into
+              practical solutions through technology, experimentation
+              and continuous learning.
+            </motion.p>
 
-            <div className="hero-actions">
-              <a href="#projects" className="button button-dark">
+            <motion.div
+              className="hero-actions"
+              variants={heroItem}
+            >
+              <a
+                href="#projects"
+                className="button button-dark"
+              >
                 Explore my work <span>↗</span>
               </a>
 
-              <a href="#contact" className="button button-outline">
-                Get in touch
+              <a
+                href={personal.resume}
+                className="button button-outline"
+                download
+              >
+                Download Resume ↓
               </a>
-            </div>
+            </motion.div>
 
-            <div className="hero-socials">
+            <motion.div
+              className="hero-socials"
+              variants={heroItem}
+            >
               <a
                 href={personal.github}
                 target="_blank"
@@ -215,11 +359,20 @@ function App() {
               <a href={`mailto:${personal.email}`}>
                 Email ↗
               </a>
-            </div>
-          </div>
+            </motion.div>
 
-          <div className="hero-visual">
-            <div className="photo-frame">
+          </motion.div>
+
+          {/* PROFILE IMAGE */}
+
+          <motion.div
+            className="hero-visual"
+            variants={photoAnimation}
+            initial="hidden"
+            animate="visible"
+          >
+
+            <div className="photo-frame animated-photo">
               <img
                 src={personal.profileImage}
                 alt="Sindhu Ganji"
@@ -232,21 +385,38 @@ function App() {
               <span>Based in India</span>
             </div>
 
-            <div className="decorative-circle"></div>
-          </div>
+            <motion.div
+              className="decorative-circle"
+              animate={{
+                rotate: 360,
+              }}
+              transition={{
+                duration: 30,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+            />
+
+          </motion.div>
+
         </section>
 
         {/* INTRO STRIP */}
-        <section className="intro-strip">
+
+        <div className="intro-strip">
           <div className="section-wrap intro-inner">
             <span>CURIOUS MIND.</span>
             <span>CONTINUOUS LEARNING.</span>
             <span>MEANINGFUL WORK.</span>
           </div>
-        </section>
+        </div>
 
         {/* ABOUT */}
-        <section className="section section-wrap" id="about">
+
+        <AnimatedSection
+          className="section-wrap"
+          id="about"
+        >
           <SectionHeading
             eyebrow="01 — ABOUT ME"
             title="A little about myself."
@@ -254,7 +424,9 @@ function App() {
           />
 
           <div className="about-grid">
+
             <div className="about-main">
+
               <h3>
                 Learning, building and
                 <br />
@@ -262,25 +434,28 @@ function App() {
               </h3>
 
               <p>
-                I'm {personal.name}, a Computer Science Engineering student
-                interested in software development, data science and
-                artificial intelligence.
+                I'm {personal.name}, a Computer Science Engineering
+                student interested in software development, data
+                science and artificial intelligence.
               </p>
 
               <p>
-                My academic journey has given me opportunities to explore
-                programming, machine learning and real-world problem solving.
-                I enjoy understanding how things work and applying what I
-                learn through practical projects.
+                My academic journey has given me opportunities to
+                explore programming, machine learning and real-world
+                problem solving. I enjoy understanding how things
+                work and applying what I learn through practical
+                projects.
               </p>
 
               <p>
-                I believe in continuous learning, consistency and building
-                solutions that are useful and meaningful.
+                I believe in continuous learning, consistency and
+                building solutions that are useful and meaningful.
               </p>
+
             </div>
 
             <div className="about-details">
+
               <div className="detail-item">
                 <span className="detail-label">NAME</span>
                 <strong>{personal.name}</strong>
@@ -288,25 +463,36 @@ function App() {
 
               <div className="detail-item">
                 <span className="detail-label">FIELD</span>
-                <strong>Computer Science & Engineering</strong>
+                <strong>
+                  Computer Science & Engineering
+                </strong>
               </div>
 
               <div className="detail-item">
                 <span className="detail-label">INTERESTS</span>
-                <strong>AI · ML · Software Development</strong>
+                <strong>
+                  AI · ML · Software Development
+                </strong>
               </div>
 
               <div className="detail-item">
                 <span className="detail-label">LOCATION</span>
                 <strong>India</strong>
               </div>
+
             </div>
+
           </div>
-        </section>
+        </AnimatedSection>
 
         {/* EDUCATION */}
-        <section className="section education-section" id="education">
+
+        <AnimatedSection
+          className="education-section"
+          id="education"
+        >
           <div className="section-wrap">
+
             <SectionHeading
               eyebrow="02 — EDUCATION"
               title="Academic background."
@@ -314,43 +500,68 @@ function App() {
             />
 
             <div className="education-list">
-              <article className="education-card">
-                <div className="education-year">2024 — 2028</div>
+
+              <motion.article
+                className="education-card"
+                whileHover={{ x: 8 }}
+                transition={{ duration: 0.25 }}
+              >
+                <div className="education-year">
+                  2024 — 2028
+                </div>
 
                 <div className="education-info">
                   <span className="education-type">
                     UNDERGRADUATE DEGREE
                   </span>
 
-                  <h3>B.Tech — Computer Science and Engineering</h3>
+                  <h3>
+                    B.Tech — Computer Science and Engineering
+                  </h3>
 
                   <p>SRM University–AP</p>
                 </div>
 
                 <span className="education-arrow">↗</span>
-              </article>
+              </motion.article>
 
-              <article className="education-card">
-                <div className="education-year">ONGOING</div>
+              <motion.article
+                className="education-card"
+                whileHover={{ x: 8 }}
+                transition={{ duration: 0.25 }}
+              >
+                <div className="education-year">
+                  ONGOING
+                </div>
 
                 <div className="education-info">
                   <span className="education-type">
                     DUAL DEGREE PROGRAMME
                   </span>
 
-                  <h3>BS in Data Science and Applications</h3>
+                  <h3>
+                    BS in Data Science and Applications
+                  </h3>
 
-                  <p>Indian Institute of Technology Madras</p>
+                  <p>
+                    Indian Institute of Technology Madras
+                  </p>
                 </div>
 
                 <span className="education-arrow">↗</span>
-              </article>
+              </motion.article>
+
             </div>
+
           </div>
-        </section>
+        </AnimatedSection>
 
         {/* SKILLS */}
-        <section className="section section-wrap" id="skills">
+
+        <AnimatedSection
+          className="section-wrap"
+          id="skills"
+        >
           <SectionHeading
             eyebrow="03 — SKILLS"
             title="Tools I work with."
@@ -358,25 +569,60 @@ function App() {
           />
 
           <div className="skills-grid">
-            {skillGroups.map((group) => (
-              <article className="skill-card" key={group.number}>
-                <span className="skill-number">{group.number}</span>
+
+            {skillGroups.map((group, index) => (
+              <motion.article
+                className="skill-card"
+                key={group.number}
+                initial={{
+                  opacity: 0,
+                  y: 30,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                viewport={{
+                  once: true,
+                  amount: 0.2,
+                }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.12,
+                }}
+                whileHover={{
+                  y: -7,
+                }}
+              >
+
+                <span className="skill-number">
+                  {group.number}
+                </span>
 
                 <h3>{group.title}</h3>
 
                 <div className="skill-tags">
                   {group.skills.map((skill) => (
-                    <span key={skill}>{skill}</span>
+                    <span key={skill}>
+                      {skill}
+                    </span>
                   ))}
                 </div>
-              </article>
+
+              </motion.article>
             ))}
+
           </div>
-        </section>
+        </AnimatedSection>
 
         {/* EXPERIENCE */}
-        <section className="section experience-section" id="experience">
+
+        <AnimatedSection
+          className="experience-section"
+          id="experience"
+        >
           <div className="section-wrap">
+
             <SectionHeading
               eyebrow="04 — EXPERIENCE"
               title="Where I've applied my learning."
@@ -384,13 +630,33 @@ function App() {
             />
 
             <div className="experience-list">
+
               {experiences.map((experience, index) => (
-                <article className="experience-card" key={index}>
+                <motion.article
+                  className="experience-card"
+                  key={index}
+                  initial={{
+                    opacity: 0,
+                    x: -30,
+                  }}
+                  whileInView={{
+                    opacity: 1,
+                    x: 0,
+                  }}
+                  viewport={{
+                    once: true,
+                  }}
+                  transition={{
+                    duration: 0.7,
+                  }}
+                >
+
                   <div className="experience-period">
                     {experience.period}
                   </div>
 
                   <div className="experience-content">
+
                     <span className="experience-organization">
                       {experience.organization}
                     </span>
@@ -401,18 +667,28 @@ function App() {
 
                     <div className="skill-tags">
                       {experience.tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
+                        <span key={tag}>
+                          {tag}
+                        </span>
                       ))}
                     </div>
+
                   </div>
-                </article>
+
+                </motion.article>
               ))}
+
             </div>
+
           </div>
-        </section>
+        </AnimatedSection>
 
         {/* PROJECTS */}
-        <section className="section section-wrap" id="projects">
+
+        <AnimatedSection
+          className="section-wrap"
+          id="projects"
+        >
           <SectionHeading
             eyebrow="05 — SELECTED PROJECTS"
             title="Things I've worked on."
@@ -420,19 +696,46 @@ function App() {
           />
 
           <div className="projects-grid">
-            {projects.map((project) => (
-              <article
+
+            {projects.map((project, index) => (
+              <motion.article
                 className={`project-card project-${project.accent}`}
                 key={project.number}
+                initial={{
+                  opacity: 0,
+                  y: 40,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                viewport={{
+                  once: true,
+                  amount: 0.12,
+                }}
+                transition={{
+                  duration: 0.6,
+                  delay: (index % 2) * 0.15,
+                }}
+                whileHover={{
+                  y: -8,
+                }}
               >
+
                 <div className="project-top">
+
                   <span className="project-number">
                     {project.number}
                   </span>
-                  <span className="project-mark">↗</span>
+
+                  <span className="project-mark">
+                    ↗
+                  </span>
+
                 </div>
 
                 <div className="project-content">
+
                   <span className="project-category">
                     {project.category}
                   </span>
@@ -443,20 +746,46 @@ function App() {
 
                   <div className="project-technologies">
                     {project.technologies.map((technology) => (
-                      <span key={technology}>{technology}</span>
+                      <span key={technology}>
+                        {technology}
+                      </span>
                     ))}
                   </div>
+
                 </div>
-              </article>
+
+              </motion.article>
             ))}
+
           </div>
-        </section>
+        </AnimatedSection>
 
         {/* CONTACT */}
-        <section className="contact-section" id="contact">
+
+        <motion.section
+          className="contact-section"
+          id="contact"
+          initial={{
+            opacity: 0,
+          }}
+          whileInView={{
+            opacity: 1,
+          }}
+          viewport={{
+            once: true,
+          }}
+          transition={{
+            duration: 0.8,
+          }}
+        >
+
           <div className="section-wrap contact-inner">
+
             <div>
-              <span className="eyebrow">06 — CONTACT</span>
+
+              <span className="eyebrow">
+                06 — CONTACT
+              </span>
 
               <h2>
                 Have an opportunity
@@ -465,13 +794,17 @@ function App() {
               </h2>
 
               <p>
-                I'm open to connecting, learning and exploring opportunities
-                in technology.
+                I'm open to connecting, learning and exploring
+                opportunities in technology.
               </p>
+
             </div>
 
             <div className="contact-details">
-              <span className="detail-label">GET IN TOUCH</span>
+
+              <span className="detail-label">
+                GET IN TOUCH
+              </span>
 
               <a
                 href={`mailto:${personal.email}`}
@@ -481,6 +814,7 @@ function App() {
               </a>
 
               <div className="contact-socials">
+
                 <a
                   href={personal.github}
                   target="_blank"
@@ -496,26 +830,45 @@ function App() {
                 >
                   LinkedIn ↗
                 </a>
+
               </div>
+
             </div>
+
           </div>
-        </section>
+
+        </motion.section>
+
       </main>
 
       {/* FOOTER */}
+
       <footer className="site-footer">
+
         <div className="section-wrap footer-inner">
-          <a href="#home" className="footer-brand">
+
+          <a
+            href="#home"
+            className="footer-brand"
+          >
             {personal.name}
           </a>
 
-          <span>© 2026 {personal.name.toUpperCase()}. ALL RIGHTS RESERVED.</span>
+          <span>
+            © 2026 {personal.name.toUpperCase()}. ALL RIGHTS RESERVED.
+          </span>
 
-          <a href="#home" className="back-to-top">
+          <a
+            href="#home"
+            className="back-to-top"
+          >
             BACK TO TOP ↑
           </a>
+
         </div>
+
       </footer>
+
     </div>
   );
 }
